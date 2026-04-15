@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Авторы - Mystery Library</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Georgia, serif;
+            background-color: #f5e9da;
+            color: #4b2e1e;
+        }
+
+        header {
+            background-color: #a97155;
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .container {
+            width: 90%;
+            margin: 30px auto;
+        }
+
+        .authors {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .author-card {
+            background: #fffaf3;
+            border: 1px solid #d2b48c;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .author-card img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        a {
+            color: #4b2e1e;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Авторы</h1>
+        <p><a href="/">На главную</a></p>
+    </header>
+
+    <div class="container">
+        <div class="authors">
+            {% for author in authors %}
+                <div class="author-card">
+                    {% if author.photo %}
+                        <img src="{{ author.photo.url }}" alt="{{ author.name }}">
+                    {% endif %}
+                    <h2>{{ author.name }}</h2>
+                    <p><strong>Страна:</strong> {{ author.country }}</p>
+                    <p><strong>Год рождения:</strong> {{ author.birth_year }}</p>
+                    <p><strong>Биография:</strong> {{ author.bio }}</p>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>
