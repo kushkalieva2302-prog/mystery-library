@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Авторы — Mystery Library</title>
-
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
 
     <style>
@@ -33,7 +32,6 @@
         header h1 {
             margin: 0;
             font-size: 56px;
-            letter-spacing: 1px;
         }
 
         header p {
@@ -79,7 +77,6 @@
             padding: 28px;
             margin-bottom: 40px;
             box-shadow: 0 8px 25px rgba(0,0,0,0.25);
-            animation: fadeIn 0.7s ease;
         }
 
         .section-title {
@@ -104,11 +101,11 @@
             text-decoration: none;
             font-size: 18px;
             box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            transition: 0.3s;
         }
 
         .button-link:hover {
             background: #6f472d;
-            transition: 0.3s;
             transform: scale(1.05);
         }
 
@@ -126,7 +123,6 @@
             padding: 20px;
             box-shadow: 0 8px 25px rgba(0,0,0,0.22);
             transition: 0.3s;
-            animation: fadeIn 0.7s ease;
         }
 
         .author-card:hover {
@@ -145,17 +141,16 @@
             margin-top: 0;
             font-size: 34px;
             color: #5a3d2b;
+            text-align: center;
         }
 
-        .author-card p {
-            font-size: 19px;
-            line-height: 1.55;
-            margin: 8px 0;
+        .author-card h3 a {
+            color: #5a3d2b;
+            text-decoration: none;
         }
 
-        hr {
-            border: 1px solid #c9a66b;
-            margin: 40px 0;
+        .author-card h3 a:hover {
+            color: #8b5e3c;
         }
 
         footer {
@@ -166,30 +161,19 @@
             margin-top: 40px;
             font-size: 18px;
         }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
     </style>
 </head>
 <body>
 <div class="overlay">
 
     <header>
-        <h1>📚 Mystery Library</h1>
+        <h1>Mystery Library</h1>
         <p>Мир классических детективов, тайн и загадок</p>
         <div class="quote">«Истина скрыта в деталях...»</div>
 
         <nav>
             <a href="/">Авторы</a>
-            <a href="/books/">Книги</a>
+            <a href="{% url 'books_list' %}">Книги</a>
         </nav>
     </header>
 
@@ -198,16 +182,13 @@
             <h2 style="text-align:center; margin-top:0;">О библиотеке</h2>
             <p>
                 Mystery Library — это онлайн-библиотека для любителей классической зарубежной литературы,
-                детективов, мистики и готических романов. Здесь представлены известные авторы,
-                их биографии, фотографии и произведения.
+                детективов, мистики и готических романов.
             </p>
 
             <div class="center-box">
-                <a href="/books/" class="button-link">Перейти к книгам</a>
+                <a href="{% url 'books_list' %}" class="button-link">Перейти к книгам</a>
             </div>
         </div>
-
-        <hr>
 
         <h2 class="section-title">Авторы</h2>
 
@@ -220,15 +201,13 @@
                         <p>Фото не загружено</p>
                     {% endif %}
 
-                    <h3>{{ author.name }}</h3>
-                    <p><strong>Страна:</strong> {{ author.country }}</p>
-                    <p><strong>Год рождения:</strong> {{ author.birth_year }}</p>
-                    <p><strong>Книг в библиотеке:</strong> {{ author.book_set.count }}</p>
-                    <p><strong>Биография:</strong> {{ author.bio }}</p>
+                    <h3>
+                        <a href="{% url 'author_detail' author.pk %}">{{ author.name }}</a>
+                    </h3>
 
-                    <a href="/books/?author={{ author.id }}" class="button-link">
-                        Книги автора
-                    </a>
+                    <div style="text-align:center;">
+                        <a href="{% url 'author_detail' author.pk %}" class="button-link">Подробнее об авторе</a>
+                    </div>
                 </div>
             {% endfor %}
         </div>

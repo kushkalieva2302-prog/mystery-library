@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Книги — Mystery Library</title>
-
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
 
     <style>
@@ -19,29 +18,23 @@
         }
 
         .overlay {
-            background: rgba(35, 20, 12, 0.72);
+            background: rgba(35, 20, 12, 0.74);
             min-height: 100vh;
         }
 
         header {
             text-align: center;
             padding: 50px 20px 30px;
-            background: rgba(90, 52, 32, 0.72);
-            box-shadow: 0 4px 18px rgba(0,0,0,0.35);
+            background: rgba(90, 52, 32, 0.75);
         }
 
         header h1 {
             margin: 0;
-            font-size: 56px;
-        }
-
-        header p {
-            font-size: 24px;
-            margin-top: 10px;
+            font-size: 54px;
         }
 
         nav {
-            margin-top: 22px;
+            margin-top: 20px;
         }
 
         nav a {
@@ -50,84 +43,34 @@
             margin: 0 16px;
             font-size: 20px;
             font-weight: 600;
-            padding-bottom: 4px;
-        }
-
-        nav a:hover {
-            border-bottom: 2px solid #f3d9b1;
         }
 
         .container {
             width: 90%;
-            max-width: 1400px;
+            max-width: 1200px;
             margin: 40px auto;
-        }
-
-        .top-actions {
-            text-align: center;
-            margin-bottom: 25px;
         }
 
         .back {
             display: inline-block;
+            margin-bottom: 25px;
             background: #8b5e3c;
             color: white;
             padding: 12px 22px;
             border-radius: 10px;
             text-decoration: none;
-            font-size: 18px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            transition: 0.3s;
         }
 
         .back:hover {
             background: #6f472d;
-            transform: scale(1.05);
-            transition: 0.3s;
         }
 
         .section-title {
             text-align: center;
-            font-size: 42px;
-            margin-bottom: 18px;
+            font-size: 40px;
+            margin-bottom: 25px;
             color: #fff4df;
-            text-shadow: 0 2px 10px rgba(0,0,0,0.4);
-        }
-
-        .selected-title {
-            text-align: center;
-            font-size: 24px;
-            margin-bottom: 30px;
-            color: #f3d9b1;
-        }
-
-        .filter-box {
-            text-align: center;
-            margin-bottom: 35px;
-        }
-
-        .filter-button {
-            display: inline-block;
-            margin: 8px;
-            padding: 12px 20px;
-            background: rgba(255, 250, 243, 0.9);
-            color: #4b2e1e;
-            border: 2px solid #c9a66b;
-            border-radius: 10px;
-            text-decoration: none;
-            font-size: 18px;
-            box-shadow: 0 3px 10px rgba(0,0,0,0.15);
-            transition: 0.3s;
-        }
-
-        .filter-button:hover {
-            background-color: #8b5e3c;
-            color: white;
-            transform: scale(1.08);
-        }
-
-        .filter-button.active {
-            background-color: #8b5e3c;
-            color: white;
         }
 
         .books {
@@ -137,50 +80,52 @@
         }
 
         .book-card {
-            background: rgba(255, 250, 243, 0.9);
+            background: rgba(255, 250, 243, 0.92);
             color: #4b2e1e;
             border: 2px solid #c9a66b;
             border-radius: 18px;
-            padding: 20px;
+            padding: 22px;
             box-shadow: 0 8px 25px rgba(0,0,0,0.22);
             transition: 0.3s;
-            animation: fadeIn 0.7s ease;
         }
 
         .book-card:hover {
-            transform: scale(1.03);
-        }
-
-        .book-card img {
-            width: 100%;
-            height: 340px;
-            object-fit: cover;
-            border-radius: 12px;
-            margin-bottom: 16px;
+            transform: scale(1.02);
         }
 
         .book-card h3 {
             margin-top: 0;
             font-size: 30px;
+        }
+
+        .book-card h3 a {
             color: #5a3d2b;
+            text-decoration: none;
+        }
+
+        .book-card h3 a:hover {
+            color: #8b5e3c;
         }
 
         .book-card p {
             font-size: 18px;
-            line-height: 1.55;
+            line-height: 1.6;
             margin: 8px 0;
         }
 
-        .empty-message {
-            text-align: center;
-            font-size: 22px;
-            margin-top: 30px;
-            color: #fff4df;
+        .detail-link {
+            display: inline-block;
+            margin-top: 14px;
+            background: #8b5e3c;
+            color: white;
+            padding: 10px 16px;
+            border-radius: 10px;
+            text-decoration: none;
+            transition: 0.3s;
         }
 
-        hr {
-            border: 1px solid #c9a66b;
-            margin: 40px 0;
+        .detail-link:hover {
+            background: #6f472d;
         }
 
         footer {
@@ -191,82 +136,34 @@
             margin-top: 40px;
             font-size: 18px;
         }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
     </style>
 </head>
 <body>
 <div class="overlay">
 
     <header>
-        <h1>📖 Mystery Library</h1>
-        <p>Коллекция загадочных и классических произведений</p>
-
+        <h1>Mystery Library</h1>
         <nav>
-            <a href="/">Авторы</a>
-            <a href="/books/">Книги</a>
+            <a href="{% url 'home' %}">Авторы</a>
+            <a href="{% url 'books_list' %}">Книги</a>
         </nav>
     </header>
 
     <div class="container">
-
-        <div class="top-actions">
-            <a href="/" class="back">← Назад к авторам</a>
-        </div>
+        <a href="{% url 'home' %}" class="back">← Назад к авторам</a>
 
         <h2 class="section-title">Коллекция книг</h2>
-
-        <div class="selected-title">
-            {% if request.GET.author %}
-                Книги выбранного автора
-            {% else %}
-                Все книги библиотеки
-            {% endif %}
-        </div>
-
-        <div class="filter-box">
-            <a href="/books/" class="filter-button {% if not request.GET.author %}active{% endif %}">
-                Все авторы
-            </a>
-
-            {% for a in authors %}
-                <a href="/books/?author={{ a.id }}" class="filter-button {% if request.GET.author == a.id|stringformat:'s' %}active{% endif %}">
-                    {{ a.name }}
-                </a>
-            {% endfor %}
-        </div>
-
-        <hr>
 
         <div class="books">
             {% for book in books %}
                 <div class="book-card">
-                    {% if book.cover %}
-                        <img src="{{ book.cover.url }}" alt="{{ book.title }}">
-                    {% else %}
-                        <p>Обложка не загружена</p>
-                    {% endif %}
-
-                    <h3>{{ book.title }}</h3>
+                    <h3><a href="{% url 'book_detail' book.pk %}">{{ book.title }}</a></h3>
                     <p><strong>Автор:</strong> {{ book.author.name }}</p>
-                    <p><strong>Страна:</strong> {{ book.author.country }}</p>
                     <p><strong>Жанр:</strong> {{ book.category.name }}</p>
                     <p><strong>Год:</strong> {{ book.year }}</p>
-                    <p><strong>Страниц:</strong> {{ book.pages }}</p>
-                    <p><strong>Язык:</strong> {{ book.language }}</p>
                     <p><strong>Описание:</strong> {{ book.description }}</p>
+                    <a href="{% url 'book_detail' book.pk %}" class="detail-link">Подробнее о книге</a>
                 </div>
-            {% empty %}
-                <p class="empty-message">Нет книг 😔</p>
             {% endfor %}
         </div>
     </div>

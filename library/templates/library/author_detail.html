@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ author.name }} — Mystery Library</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Playfair Display', serif;
+            background-image: url('/media/backgrounds/library_bg.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #f5e9da;
+        }
+
+        .overlay {
+            background: rgba(35, 20, 12, 0.75);
+            min-height: 100vh;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(90, 52, 32, 0.72);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 50px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 40px auto;
+        }
+
+        .back {
+            display: inline-block;
+            margin-bottom: 25px;
+            background: #8b5e3c;
+            color: white;
+            padding: 12px 22px;
+            border-radius: 10px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .back:hover {
+            background: #6f472d;
+        }
+
+        .author-box {
+            background: rgba(255, 250, 243, 0.92);
+            color: #4b2e1e;
+            border: 2px solid #c9a66b;
+            border-radius: 18px;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.22);
+        }
+
+        .main-photo {
+            width: 100%;
+            max-width: 360px;
+            display: block;
+            margin: 0 auto 25px;
+            border-radius: 12px;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        .author-box h2 {
+            text-align: center;
+            font-size: 42px;
+            margin-top: 0;
+        }
+
+        .author-box p {
+            font-size: 20px;
+            line-height: 1.7;
+        }
+
+        .books-list {
+            margin-top: 30px;
+        }
+
+        .books-list h3 {
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .books-list a {
+            color: #5a3d2b;
+            text-decoration: none;
+            font-size: 20px;
+        }
+
+        .books-list a:hover {
+            color: #8b5e3c;
+        }
+
+        .book-item {
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(90, 61, 43, 0.2);
+        }
+
+        footer {
+            text-align: center;
+            padding: 22px;
+            background: rgba(90, 52, 32, 0.78);
+            color: #fffaf3;
+            margin-top: 40px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+<div class="overlay">
+
+    <header>
+        <h1>Mystery Library</h1>
+    </header>
+
+    <div class="container">
+        <a href="{% url 'home' %}" class="back">← Назад к авторам</a>
+
+        <div class="author-box">
+            {% if author.photo %}
+                <img src="{{ author.photo.url }}" alt="{{ author.name }}" class="main-photo">
+            {% endif %}
+
+            <h2>{{ author.name }}</h2>
+
+            <p><strong>Страна:</strong> {{ author.country }}</p>
+            <p><strong>Год рождения:</strong> {{ author.birth_year }}</p>
+            <p><strong>Место рождения:</strong> {{ author.birth_place }}</p>
+            <p><strong>Чем прославился:</strong> {{ author.famous_for }}</p>
+            <p><strong>Как пришёл к писательству:</strong> {{ author.writing_path }}</p>
+            <p><strong>Количество книг:</strong> {{ author.books_count }}</p>
+            <p><strong>Автобиография:</strong> {{ author.autobiography }}</p>
+
+            <div class="gallery">
+                {% if author.photo %}<img src="{{ author.photo.url }}" alt="{{ author.name }}">{% endif %}
+                {% if author.photo2 %}<img src="{{ author.photo2.url }}" alt="{{ author.name }}">{% endif %}
+                {% if author.photo3 %}<img src="{{ author.photo3.url }}" alt="{{ author.name }}">{% endif %}
+            </div>
+
+            <div class="books-list">
+                <h3>Книги автора</h3>
+                {% for book in books %}
+                    <div class="book-item">
+                        <a href="{% url 'book_detail' book.pk %}">{{ book.title }}</a>
+                    </div>
+                {% empty %}
+                    <p>Книги пока не добавлены.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        © 2026 Mystery Library
+    </footer>
+
+</div>
+</body>
+</html>
